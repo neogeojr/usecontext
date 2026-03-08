@@ -1,14 +1,17 @@
-import { useState, useContext } from "react";
+import React from "react";
 import Child from "./Family/Child";
+import NavBar from "./Family/NavBar";
+import ThemeProvider from "./Family/ThemeProvider";
 
 import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
     <div>
-      <Child />
+      <ThemeProvider>
+        <NavBar />
+        <Child />
+      </ThemeProvider>
     </div>
   );
 }

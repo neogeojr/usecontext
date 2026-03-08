@@ -1,9 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import Grandchild from "./Grandchild";
 import CountContext from "./CountContext";
+import ThemeContext from "./ThemeContext";
 
 const Child = () => {
   const [count, setCount] = useState(0);
+  const { color } = useContext(ThemeContext);
 
   const addToCount = () => {
     setCount((count) => count + 1);
@@ -14,7 +16,9 @@ const Child = () => {
       <div style={{ border: "4px solid blue", margin: "1rem", width: "500px" }}>
         <p>I'm the Child</p>
         <p>Count is: {count}</p>
-        <button onClick={addToCount}>Increment Count</button>
+        <button style={{ color }} onClick={addToCount}>
+          Increment Count
+        </button>
         <Grandchild />
       </div>
     </CountContext.Provider>
